@@ -3,9 +3,8 @@ QuickStart
 
 We'll start with a simple test case:
 
-
-
     from testify import *
+    
     class AdditionTestCase(TestCase):
         @class_setup
         def init_the_variable(self):
@@ -34,7 +33,7 @@ And then we'll want to run it.
 We have two options:
 
   * If you have included the `__main__` check in your test case, then you can just run the script like you would with `unittest`
-  * Use the @testify@ test runner
+  * Use the `testify` test runner
 
 
 If you're working on a larger projects with lots of test cases, you'll like want to use the test running.
@@ -50,4 +49,4 @@ Then just run:
 
     testify tests
 
-Run `testify --help` for all the options, or see [[TestRunning]] for more info.
+Run `testify --help` for all the options, or see [[RunningTests]] for more info.

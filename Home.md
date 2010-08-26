@@ -20,17 +20,17 @@ under testify with a minimum of adjustments, but it has features above and beyon
 More Info
 ---------
 
-[[QuickStart]]
-[[RunningTests]]
-[[WritingTests]]
-[[UnittestCompatability]]
-[[Suites]]
-[[ExtendingTestify]]
+* [[QuickStart]]
+* [[RunningTests]]
+* [[WritingTests]]
+* [[UnittestCompatability]]
+* [[Suites]]
+* [[ExtendingTestify]]
 
 Other Utilities
 ---------------
 
-[[Turtle]]
+* [[Turtle]]
 
 Contact
 -------
