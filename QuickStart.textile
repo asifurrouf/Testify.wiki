@@ -13,7 +13,7 @@ class AdditionTestCase(TestCase):
         self.variable += 1
 
     def test_the_variable(self):
-        assert self.variable == 1
+        assert_equal(self.variable, 1)
 
     @teardown
     def decrement_the_variable(self):
