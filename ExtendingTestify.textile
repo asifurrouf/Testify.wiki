@@ -1,0 +1,37 @@
+h1. Extending Testify
+
+Testify has a plugin system that makes it easy to add in certain types of functionality without patching testify directly.
+
+h2. Included Plugins
+
+Testify comes with a few plugins that demonstrate the plugin system, as well as provide some useful functionality.
+
+h3. JSON Reporting
+
+Adds a test result reporter to log test results to a file in json format.
+
+Includes additional options @--json-results@, @--json-results-logging@ and @--extra-json-info@
+
+h3. Code Coverage
+
+Uses the python @coverage@ package to generate coverage reports for your test cases
+
+h3. Profiling
+
+Uses @cProfile@ to generate a profiling data dump of each test method. These data files can then be used with normal cProfile tools to analyze the performance of your code.
+
+h2. Running plugins
+
+Testify by default includes in plugins within the @testify/plugins/@ directory. 
+
+Additional plugins can be included by providing them in the @TESTIFY_PLUGIN_PATH@ environment variable during test execution.
+
+h2. Writing your own plugin
+
+A plugin has access to a few different integration points. Testify will look at each module, and if a specially named function is provided, it will call it certain points during test execution.
+
+h3. Command Line Options
+
+h3. Test Case Preparation
+
+h3. Test Case Running
