@@ -32,6 +32,13 @@ A plugin has access to a few different integration points. Testify will look at 
 
 h3. Command Line Options
 
+Implement the @add_command_line_options(parser)@ function.
+For example:
+<pre><code>
+  def add_command_line_options(parser):
+    parser.add_option("--do-awesome-stuff", action="store_true", default=False)
+</code></pre>
+
 h3. Test Case Preparation
 
 h3. Test Case Running
