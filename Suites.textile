@@ -72,3 +72,11 @@ To exclude a suite:
 
 To run a suite, skipping sandbox-disabled tests:
 <pre><code>testify yelp.tests --include-suite=photos --exclude-suite=sandbox-disabled</code></pre>
+
+h2. Bucketing your tests
+
+When automating your test running with large projects, it's often convenient to run some of the concurrently to take advantage of multiple testing environments. For example, we use buildbot:http://buildbot.net for continuous build and testing. Check out the bucket options:
+
+<pre><code>testify yelp.tests --exclude-suite=sandbox-disabled --bucket-count=4 --bucket=0</code></pre>
+
+This will run just 1/4 of the tests. That 1/4 is a deterministic set, meaning than you can also run buckets 1,2,3 and all your tests will get executed. The bucketing is based on hashing the test class and test method name, so you can be assured that the same test will be run on the same bucket each time, as long as the bucket count stays constant.
