@@ -1,5 +1,3 @@
-h1. Running Tests
-
 Testify has a powerful and flexible test runner. But out of the box, it's pretty simple to use.
 
 <pre><code>rhettg@devvm1:~/pg/Testify (master) $ bin/testify test
