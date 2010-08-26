@@ -48,6 +48,18 @@ For example:
     test_case.awesome = True
 </code></pre>
 
+h3. Test Case Reporting
+
+A plugin can provide extra reporting hooks via the use of TestReporter objects. (see test_reporter.py)
+For example:
+<pre><code>def build_test_reporters(options):
+  if options.log_awesome_stuff
+    return [AwesomeReporter()]
+  else:
+    return []
+</code></pre>
+
+
 h3. Test Case Running
 
 A plugin can wrap the execution of a test method by implementing the @run_test_case(options, test_case, runnable)@ function.
