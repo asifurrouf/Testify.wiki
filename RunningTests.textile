@@ -61,7 +61,7 @@ FAILED.  16 tests / 12 cases: 14 passed (0 unexpected), 2 failed (0 expected).  
 In addition to normal stdout test output, we've also got a component for storing results in json format for later machine processing:
 
 <pre><code>rhettg@devvm1:~/pg/Testify (master) $ bin/testify test --json-results=results.json --extra-json-info="{\"tag\": \"production\"}"
-rrhettg@devvm1:~/pg/Testify (master) $ head -1 results.json
+rhettg@devvm1:~/pg/Testify (master) $ head -1 results.json
 {"name": "testify.test_case DeprecatedSetupFixturesGetRun.classSetUp", "success": true, "start_time": 1281141702.0, "module": "testify.test_case", "tag": "production", "run_time": 1.7e-05, "type": "fixture", "end_time": 1281141702.0}
 </code></pre>
 
