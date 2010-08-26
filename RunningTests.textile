@@ -4,10 +4,31 @@ Testify has a powerful and flexible test runner. But out of the box, it's pretty
 
 <pre><code>rhettg@devvm1:~/pg/Testify (master) $ bin/testify test
 ...............
-PASSED.  15 tests / 12 cases: 15 passed (0 unexpected), 0 failed (0 expected).  (Total test time 0.00s)
-</code></pre>
+PASSED.  15 tests / 12 cases: 15 passed (0 unexpected), 0 failed (0 expected).  (Total test time 0.00s)</code></pre>
 
 h2. Running a specific test
+
+If you add a test runner to your test case files themselves:
+<pre><code>if __name__ == "__main__":
+  run()</code></pre>
+
+You can then just execute the file:
+<pre><code>rhettg@devvm1:~/pg/Testify (json_log_plugin) $ python test/test_case_test.py
+...............
+PASSED.  15 tests / 11 cases: 15 passed (0 unexpected), 0 failed (0 expected).  (Total test time 0.00s)</code></pre>
+
+However, using the testify runner is more powerful, and easier to remember:
+<pre><code>rhettg@devvm1:~/pg/Testify (master) $ bin/testify test.test_case_test TestMethodsGetRun
+..
+PASSED.  2 tests / 1 case: 2 passed (0 unexpected), 0 failed (0 expected).  (Total test time 0.00s)</code></pre>
+
+h2. Running Suites
+
+Assuming you have collected tests together using [[Suites]], it's easy to mix and match:
+<pre><code>rhettg@devvm1:~/pg/Testify (master) $ bin/testify test -i basic -x disabled</code></pre>
+This will run all the tests in the @basic@ suite, excluding any tests that have been marked disabled (by putting them in the @disabled@ suite)
+
+Exclusion suites can be very helpful for when you have tests that shouldn't be run in certain environments. For example we have a set of tests that require some number of external services to be setup, so if you include those tests in the @requires-services@ suite, you have control over whether they are run or not.
 
 h2. Additional Reporting
 
