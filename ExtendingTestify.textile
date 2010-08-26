@@ -1,5 +1,3 @@
-h1. Extending Testify
-
 Testify has a plugin system that makes it easy to add in certain types of functionality without patching testify directly.
 
 h2. Included Plugins
