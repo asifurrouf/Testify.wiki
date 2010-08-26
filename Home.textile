@@ -1,10 +1,13 @@
-h1. Testify
+Testify
+=======
 
 A pythonic testing framework.
 
-h2. Overview
+Overview
+--------
 
-Testify is a replacement for Python's unittest module.  It is modeled after unittest, and tests written for unittest will run under testify with a minimum of adjustments, but it has features above and beyond unittest:
+Testify is a replacement for Python's unittest module. It is modeled after unittest, and tests written for unittest will run
+under testify with a minimum of adjustments, but it has features above and beyond unittest:
 
   * class-level setup and teardown fixture methods which are run once each for an entire set of test methods.
   * a decorator-based approach for fixture methods, eliminating the need for super() calls.
@@ -14,7 +17,8 @@ Testify is a replacement for Python's unittest module.  It is modeled after unit
   * A decorator-based approach to temporarily disabling certain tests, which strongly encourages documentation and eventual fixing of bugs.
   * Pretty test runner output (color!)
 
-h2. More Info
+More Info
+---------
 
 [[QuickStart]]
 [[RunningTests]]
@@ -23,11 +27,13 @@ h2. More Info
 [[Suites]]
 [[ExtendingTestify]]
 
-h3. Other Utilities
+Other Utilities
+---------------
 
 [[Turtle]]
 
-h2. Contact
+Contact
+-------
 
 If you have anymore questions, you can message us here on github or send an email to yelplabs@yelp.com
 For now we're going to try to use the github wiki/issue tracker and whatnot, but we might end up creating a google

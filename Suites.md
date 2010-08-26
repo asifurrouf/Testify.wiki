@@ -15,6 +15,7 @@ to a test suite, use the `@suite` decorator:
 or use the decorator multiple times:
 
     @suite('suite_3', conditions=is_buildbot)
+    @suite('suite_4')
     def test_method_2(self):
         pass
 
@@ -43,7 +44,7 @@ These will also inherit down the source tree.
     class CTest(ATest):
         pass
 
-In the example above, the suite will be applied to test_1, which is defined in ATest. Since CTest will use the same method,
+In the example above, the suite will be applied to `test_1`, which is defined in ATest. Since CTest will use the same method,
 `CTest.test_1` will also appear in b_suite. We'll fix this shortly.
 
 Running Test Suites
