@@ -1,82 +1,93 @@
-h1. Test Suites
+Test Suites
+============
 
-h2. Creating Test Suites
+Creating Test Suites
+--------------------
 
-Test suites are collections of test methods defined at the package, module, class, or method level. To add a specific method to a test suite, use the @@suite@ decorator:
+Test suites are collections of test methods defined at the package, module, class, or method level. To add a specific method
+to a test suite, use the `@suite` decorator:
 
-<pre><code>@suite('suite_1', 'suite_2')
-def test_method_1(self): pass
-</code></pre>
+    @suite('suite_1', 'suite_2')
+    def test_method_1(self): 
+        ...do stuff...
+
 
 or use the decorator multiple times:
 
-<pre><code>@suite('suite_3', conditions=is_buildbot)
-def test_method_2(self): pass
-</code></pre>
+    @suite('suite_3', conditions=is_buildbot)
+    def test_method_2(self):
+        pass
 
-Generally more useful is assigning suites at the class, module or package level.  This is done with a @_suites@ variable.
+Generally more useful is assigning suites at the class, module or package level.  This is done with a `_suites` variable.
 
 For an individual class:
 
-<pre><code>class MyTestCase(TestCase):
-  _suites = ['suite_1', 'suite_2']
-</code></pre>
+    class MyTestCase(TestCase):
+      _suites = ['suite_1', 'suite_2']
 
 Suites assigned at the class level will inherit to subclasses.
 
-For a module or package, add the @_suites@ variable at the top of the module or the package's __init__.py:
+For a module or package, add the `@suites` variable at the top of the module or the package's `__init__.py`:
 
-<pre><code>_suites = ['suite_1', 'suite_2', ...]
-</code></pre>
+    _suites = ['suite_1', 'suite_2', ...]
 
 These will also inherit down the source tree.
 
-<pre><code>class ATest(...):
-    def test_1(self):
+    class ATest(...):
+        def test_1(self):
+            pass
+
+    class BTest(ATest):
+        _suites = ['b_suite']
+
+    class CTest(ATest):
         pass
 
-class BTest(ATest):
-    _suites = ['b_suite']
+In the example above, the suite will be applied to test_1, which is defined in ATest. Since CTest will use the same method,
+`CTest.test_1` will also appear in b_suite. We'll fix this shortly.
 
-class CTest(ATest):
-    pass
-</code></pre>
-
-In the example above, the suite will be applied to test_1, which is defined in ATest. Since CTest will use the same method, CTest.test_1 will also appear in b_suite. We'll fix this shortly.
-
-h2. Running Test Suites
+Running Test Suites
+-------------------
 
 This utility only works from the top-level directory.
 
 To list:
 
-<pre><code>testify yelp.tests --list-suites</code></pre>
+    testify yelp.tests --list-suites
 
 To list tests in a suite:
 
-<pre><code>testify yelp.tests --list-tests --include-suite=suite_name</code></pre>
+    testify yelp.tests --list-tests --include-suite=suite_name
 
-Note that this can be used to list which tests will be run using a certain configuration. For example to show tests from a suite that would run on bucket 0 of 3 buckets:
+Note that this can be used to list which tests will be run using a certain configuration. For example to show tests from a
+suite that would run on bucket 0 of 3 buckets:
 
-<pre><code>testify yelp.tests --list-tests --bucket=0 --bucket-count=3</code></pre>
+    testify yelp.tests --list-tests --bucket=0 --bucket-count=3
 
-Test suites can be included or excluded. Note that exclusion takes priority over inclusion. Multiple --include-suite and --exclude-suite arguments can be passed to the suite script.
+Test suites can be included or excluded. Note that exclusion takes priority over inclusion. Multiple `--include-suite` and
+`--exclude-suite` arguments can be passed to the suite script.
 
 To run a suite: 
 
-<pre><code>testify yelp.tests --include-suite=suite_name</code></pre>
+    testify yelp.tests --include-suite=suite_name
 
 To exclude a suite:
 
-<pre><code>testify yelp.tests --exclude-suite=exclude_suite_name</code></pre>
+    testify yelp.tests --exclude-suite=exclude_suite_name
 
 To run a suite, skipping sandbox-disabled tests:
-<pre><code>testify yelp.tests --include-suite=photos --exclude-suite=sandbox-disabled</code></pre>
 
-h2. Bucketing your tests
+    testify yelp.tests --include-suite=photos --exclude-suite=sandbox-disabled
 
-When automating your test running with large projects, it's often convenient to run some of the concurrently to take advantage of multiple testing environments. For example, we use buildbot:http://buildbot.net for continuous build and testing. Check out the bucket options:
+Bucketing your tests
+--------------------
 
-<pre><code>testify yelp.tests --exclude-suite=sandbox-disabled --bucket-count=4 --bucket=0</code></pre>
+When automating your test running with large projects, it's often convenient to run some of the concurrently to take
+advantage of multiple testing environments. For example, we use [buildbot](http://buildbot.net) for continuous build and
+testing. Check out the bucket options:
 
-This will run just 1/4 of the tests. That 1/4 is a deterministic set, meaning than you can also run buckets 1,2,3 and all your tests will get executed. The bucketing is based on hashing the test class and test method name, so you can be assured that the same test will be run on the same bucket each time, as long as the bucket count stays constant.
+    testify yelp.tests --exclude-suite=sandbox-disabled --bucket-count=4 --bucket=0
+
+This will run just 1/4 of the tests. That 1/4 is a deterministic set, meaning than you can also run buckets 1,2,3 and all
+your tests will get executed. The bucketing is based on hashing the test class and test method name, so you can be assured
+that the same test will be run on the same bucket each time, as long as the bucket count stays constant.
