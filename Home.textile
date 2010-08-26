@@ -17,6 +17,7 @@ Testify is a replacement for Python's unittest module.  It is modeled after unit
 h2. More Info
 
 [[QuickStart]]
+[[Suites]]
 [[WritingTests]]
 [[RunningTest]]
 
