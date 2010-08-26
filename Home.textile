@@ -19,6 +19,7 @@ h2. More Info
 [[QuickStart]]
 [[RunningTests]]
 [[WritingTests]]
+[[UnittestCompatability]]
 [[Suites]]
 [[ExtendingTestify]]
 
