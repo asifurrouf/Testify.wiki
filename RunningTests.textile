@@ -11,7 +11,7 @@ h2. Running a specific test
 
 h2. Additional Reporting
 
-Testify can be easily [[ExtendingTestify extended]] for whatever your reporting needs are, but out of the box we already have a few options.
+Testify can be easily extended ([[ExtendingTestify]]) for whatever your reporting needs are, but out of the box we already have a few options.
 
 Running with @--verbose@ option gives you a rundown of all the tests and times being run:
 <pre><code>rhettg@devvm1:~/pg/Testify (master) $ bin/testify test --verbose
