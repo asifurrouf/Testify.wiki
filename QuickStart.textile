@@ -1,0 +1,61 @@
+We'll start with a simple test case:
+
+<pre><code>
+
+from testify import *
+class AdditionTestCase(TestCase):
+    @class_setup
+    def init_the_variable(self):
+        self.variable = 0
+
+    @setup
+    def increment_the_variable(self):
+        self.variable += 1
+
+    def test_the_variable(self):
+        assert self.variable == 1
+
+    @teardown
+    def decrement_the_variable(self):
+        self.variable -= 1
+
+    @class_teardown
+    def get_rid_of_the_variable(self):
+        self.variable = None
+
+if __name__ == "__main__":
+    run()
+
+</code></pre>
+
+And then we'll want to run it.
+
+We have two options:
+  * If you have included the @__main__@ check in your test case, then you can just run the script like you would with @unittest@
+  * Use the @testify@ test runner
+
+
+If you're working on a larger projects with lots of test cases, you'll like want to use the test running.
+Assuming your file layout is something like:
+
+<pre><code>
+
+myapp/
+  README
+  lib/
+  tests/
+    mytest.py
+
+</code></pre>
+
+Then just run:
+
+<pre>
+<code>
+
+testify tests
+
+</code>
+</pre>
+
+Run testify --help for all the options, or see [[TestRunning]] for more info.
