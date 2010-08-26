@@ -34,11 +34,31 @@ h3. Command Line Options
 
 Implement the @add_command_line_options(parser)@ function.
 For example:
-<pre><code>
-  def add_command_line_options(parser):
-    parser.add_option("--do-awesome-stuff", action="store_true", default=False)
+<pre><code>def add_command_line_options(parser):
+  parser.add_option("--do-awesome-stuff", dest="do_awesome_stuff", action="store_true", default=False)
 </code></pre>
 
 h3. Test Case Preparation
 
+After a test case class is instantiated, but before it is run, a plugin can gain access to the object and push whatever buttons it wants.
+Plugins can do this by implementing the @prepare_test_case(options, test_case)@ function.
+For example:
+<pre><code>def prepare_test_case(options, test_case):
+  if options.do_awesome_stuff
+    test_case.awesome = True
+</code></pre>
+
 h3. Test Case Running
+
+A plugin can wrap the execution of a test method by implementing the @run_test_case(options, test_case, runnable)@ function.
+
+The plugin is expected to at some point during the execution of this function, run the argument @runnable@.
+For example:
+
+<pre><code>def run_test_case(options, test_case, runnable):
+  try:
+    print "About to run test"
+    return runnable()
+  finally:
+    print "All done with test"
+</code></pre>
