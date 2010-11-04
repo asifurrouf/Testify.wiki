@@ -5,7 +5,7 @@ Included in testify is a very simple mock/stubbing library called turtle.
 
 Rather than being based on the standard mocking and stubbing frameworks out there, turtle assumes that most objects don't
 need to behave like anything. Every attribute exists, and every function call succeeds and returns another turtle object. In
-fact, it's ["Turtles all the way down"](http://en.wikipedia.org/wiki/Turtles_all_the_way_down)
+fact, it is ["Turtles all the way down."](http://en.wikipedia.org/wiki/Turtles_all_the_way_down)
 
 So for example:
 
