@@ -3,6 +3,7 @@ QuickStart
 
 We'll start with a simple test case:
 
+```python
     from testify import *
     
     class AdditionTestCase(TestCase):
@@ -27,6 +28,7 @@ We'll start with a simple test case:
 
     if __name__ == "__main__":
         run()
+```
 
 And then we'll want to run it.
 
