@@ -32,7 +32,7 @@ For an individual class:
 
 Suites assigned at the class level will inherit to subclasses.
 
-For a module or package, add the `@suites` variable at the top of the module or the package's `__init__.py`:
+For a module or package, add the `_suites` variable at the top of the module or the package's `__init__.py`:
 
 ```python
     _suites = ['suite_1', 'suite_2', ...]
