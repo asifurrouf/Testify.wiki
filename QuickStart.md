@@ -38,7 +38,7 @@ We have two options:
   * Use the `testify` test runner
 
 
-If you're working on a larger projects with lots of test cases, you'll like want to use the test running.
+If you're working on a larger projects with lots of test cases, you'll likely want to use the test runner.
 Assuming your file layout is something like:
 
     myapp/
